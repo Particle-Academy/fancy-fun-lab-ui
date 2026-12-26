@@ -3,6 +3,7 @@ import { cn, Badge, Button, Card, Heading, Text } from "@particle-academy/react-
 import { useFunLabAnnounce } from "./LiveRegion";
 import { mergeLabels, translator, type FunLabLabels } from "./labels";
 import type { FunLabLevelReached } from "./types";
+import { unlockedBadge } from "./badge-colors";
 
 export interface FunLabLevelUpProps {
   /** The `metric.level-reached` payload to show, or null for none (controlled). */
@@ -81,7 +82,7 @@ export function FunLabLevelUp({ event, onDismiss, celebrate = true, announce = t
             <ul className="fancy-fun-lab-levelup__unlocked" aria-label={t.text("unlockedList", {}, event.achievements.length)}>
               {event.achievements.map((a) => (
                 <li key={a.slug} data-fancy-fun-lab-achievement={a.slug}>
-                  <Badge variant="soft" color="green">
+                  <Badge variant="soft" className={unlockedBadge}>
                     {a.name}
                   </Badge>
                 </li>

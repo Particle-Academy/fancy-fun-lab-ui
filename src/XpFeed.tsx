@@ -3,6 +3,7 @@ import { cn, Badge, Heading, Text } from "@particle-academy/react-fancy";
 import { useFunLabAnnounce } from "./LiveRegion";
 import { mergeLabels, translator, type FunLabLabels } from "./labels";
 import type { FunLabFeedItem } from "./types";
+import { levelBadge } from "./badge-colors";
 
 export interface FunLabXpFeedProps {
   /** Feed rows, newest first (controlled). Build them with `feedItemFromEcho` + `mergeFeed`. */
@@ -91,7 +92,7 @@ export function FunLabXpFeed({
                 </Text>
               ) : (
                 <span className="fancy-fun-lab-feed__level">
-                  <Badge variant="soft" color="violet" size="sm">
+                  <Badge variant="soft" size="sm" className={levelBadge}>
                     {t.text("levelUp")}
                   </Badge>
                   <Text as="span" size="sm" weight="medium">

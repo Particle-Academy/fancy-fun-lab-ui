@@ -20,6 +20,7 @@ upgrading.
 
 ### Changed
 
+- **The achievement and level-up badges read the kit's `--fancy-*` tokens.** They were a fixed green and violet. An unlocked achievement now reads the success scale (`--fancy-p-success-100`, `-300`, `-700`, `-900`) and a level-up the accent scale (`--fancy-p-accent-100`, `-300`, `-700`, `-900`), each with the same green or violet as the fallback. **What to do:** normally nothing. With no token set every colour is the same, in light and dark. If your app already sets these tokens, look at both badges once after upgrading.
 - **CI: the lab-certificate gate verifies against the lab's rotated key list.**
   The lab's first signing key is retired: certificates it already issued still
   verify, and nothing new it signs ever can. Consumers do nothing.
